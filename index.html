@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>רישום לנשים המעוניינות להגיע לישראל להצביע</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3ee;
+      --panel: #ffffff;
+      --text: #1f1b16;
+      --muted: #6b6158;
+      --line: #e4ddd4;
+      --accent: #b85c38;
+      --accent-2: #214e6a;
+      --good: #2f6b4f;
+      --shadow: 0 18px 60px rgba(31, 27, 22, 0.08);
+      --radius: 22px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(184, 92, 56, 0.12), transparent 34%),
+        radial-gradient(circle at top left, rgba(33, 78, 106, 0.10), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #e18a61);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.68);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(228, 221, 212, 0.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      min-height: 100%;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .lede {
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 60ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #d86f42);
+      box-shadow: 0 12px 24px rgba(184, 92, 56, 0.25);
+    }
+    .btn-secondary {
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .info {
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fff, #fbfaf8);
+      border: 1px solid var(--line);
+    }
+    .info strong { display:block; margin-bottom: 6px; }
+    .info span { color: var(--muted); font-size: 14px; }
+
+    .side {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(33,78,106,0.07), rgba(184,92,56,0.06));
+      border: 1px solid rgba(228, 221, 212, 0.9);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .form-card {
+      padding: 28px;
+      margin-top: 22px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-copy {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d9d0c6;
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px 14px;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(33,78,106,0.10);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .check span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-top: 4px;
+    }
+
+    .privacy {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 62ch;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .fields, .checks, .info-grid { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .hero-copy, .side, .form-card { padding: 22px; }
+      .submit-row { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          רישום מתעניינות
+          <div style="font-size:13px;color:var(--muted);font-weight:500">לטיסה לישראל לצורך הצבעה</div>
+        </div>
+      </div>
+      <div class="pill">טופס קצר · ללא התחייבות</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card hero-copy">
+          <div class="eyebrow">עוזרים להבין אם יש מספיק נשים שרוצות ויכולות להגיע</div>
+          <h1>רוצות להגיע לישראל ולהצביע בבחירות?</h1>
+          <p class="lede">
+            אנחנו בודקים היתכנות של נסיעה מרוכזת לישראל וחזרה בין התאריכים 22–28.
+            אם את חושבת שייתכן שתוכלי להצטרף, השאירי פרטים ונחזור אלייך עם המשך ההסבר.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#form">אני מעוניינת להירשם</a>
+            <a class="btn btn-secondary" href="#details">מה צריך למלא?</a>
+          </div>
+
+          <div class="info-grid" id="details">
+            <div class="info">
+              <strong>מה המטרה?</strong>
+              <span>לבדוק כמה מתעניינות יש בפועל לפני שמתקדמים עם ארגון הטיסות.</span>
+            </div>
+            <div class="info">
+              <strong>מה לא צריך עכשיו?</strong>
+              <span>אין כאן התחייבות, ואין צורך לסגור שום דבר כרגע.</span>
+            </div>
+            <div class="info">
+              <strong>מה חשוב לנו?</strong>
+              <span>שם, מייל, טלפון אופציונלי, ומדינה/עיר נוכחית.</span>
+            </div>
+            <div class="info">
+              <strong>מתי?</strong>
+              <span>חלון נסיעה משוער בין 22 ל-28, בכפוף לארגון ולזמינות.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card side">
+          <div class="stat">
+            <div class="stat-label">מה נרשום בטופס</div>
+            <div class="stat-value">5 שדות</div>
+            <div class="stat-note">שומרים על זה קצר כדי לקבל יותר תשובות.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">שקיפות</div>
+            <div class="stat-value">בלי ספאם</div>
+            <div class="stat-note">הפרטים ישמשו רק לצורך בדיקת היתכנות ויצירת קשר.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">המשך פעולה</div>
+            <div class="stat-value">אחרי הרישום</div>
+            <div class="stat-note">ניצור קשר רק עם מי שמתאימה לתהליך ונעדכן בהמשך הצעדים.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card form-card" id="form">
+        <h2 class="section-title">טופס רישום קצר</h2>
+        <p class="section-copy">מלאי מה שצריך. שאר הפרטים אפשר להשלים אחר כך.</p>
+
+        <form onsubmit="event.preventDefault(); alert('תודה! הטופס מוכן, אבל עדיין צריך לחבר אותו לשירות טפסים או למערכת שלך.');">
+          <div class="fields">
+            <div class="field">
+              <label for="name">שם מלא</label>
+              <input id="name" name="name" type="text" placeholder="לדוגמה: מיכל לוי" required />
+            </div>
+            <div class="field">
+              <label for="email">אימייל</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">טלפון נייד (אופציונלי)</label>
+              <input id="phone" name="phone" type="tel" placeholder="05X-XXXXXXX" />
+            </div>
+            <div class="field">
+              <label for="location">מדינה / עיר נוכחית</label>
+              <input id="location" name="location" type="text" placeholder="לדוגמה: לונדון, בריטניה" required />
+            </div>
+          </div>
+
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" name="can_travel" />
+              <div>
+                <strong>יש לי אפשרות עקרונית להגיע לישראל</strong>
+                <span>עדיין לא סגרתי הכול, אבל זה נשמע ריאלי.</span>
+              </div>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="want_updates" />
+              <div>
+                <strong>אשמח לקבל עדכונים בהמשך</strong>
+                <span>למשל פרטים על התאריכים, הטיסות והשלבים הבאים.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="notes">הערות נוספות</label>
+            <textarea id="notes" name="notes" placeholder="למשל: יש לי חלון זמנים מסוים, או שאני צריכה לדעת עוד לפני שאחליט."></textarea>
+          </div>
+
+          <div class="submit-row">
+            <div class="privacy">בלחיצה על הכפתור את מאשרת שניתן ליצור איתך קשר לגבי היוזמה הזו בלבד.</div>
+            <button class="btn btn-primary" type="submit">שלחי את הפרטים</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="footer">אם תרצה, אני יכול גם להפוך את זה לטופס גוגל, ל-Notion, או לעמוד HTML מחובר ל-Formspree / Google Sheets.</div>
+  </div>
+</body>
+</html>
