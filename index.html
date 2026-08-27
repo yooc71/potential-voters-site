@@ -3,21 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>רישום לתושבי Costa del Sol והסביבה</title>
+  <title>יש לכם/ן רצון לבוא לישראל ולהשפיע?</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f2eb;
-      --panel: rgba(255, 255, 255, 0.92);
-      --text: #1e1a16;
-      --muted: #6d6258;
-      --line: #e6ddd3;
-      --accent: #c25f35;
-      --accent-2: #1f4f6d;
-      --good: #2f6b4f;
-      --shadow: 0 20px 65px rgba(30, 26, 22, 0.09);
-      --radius: 24px;
-      --max: 1120px;
+      --bg: #eef4ff;
+      --bg-2: #f9fbff;
+      --panel: rgba(255,255,255,0.92);
+      --panel-strong: rgba(255,255,255,0.98);
+      --text: #10233c;
+      --muted: #5e6e86;
+      --line: #d8e4f4;
+      --blue: #0c4ea2;
+      --blue-2: #1e7be5;
+      --sky: #d7ebff;
+      --white: #ffffff;
+      --success: #1f7a54;
+      --shadow: 0 20px 60px rgba(16, 35, 60, 0.10);
+      --shadow-soft: 0 10px 30px rgba(16, 35, 60, 0.08);
+      --radius: 28px;
+      --max: 1160px;
     }
 
     * { box-sizing: border-box; }
@@ -26,9 +31,9 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(194, 95, 53, 0.12), transparent 34%),
-        radial-gradient(circle at 10% 10%, rgba(31, 79, 109, 0.10), transparent 28%),
-        var(--bg);
+        radial-gradient(circle at 12% 8%, rgba(30, 123, 229, 0.16), transparent 28%),
+        radial-gradient(circle at 84% 12%, rgba(12, 78, 162, 0.14), transparent 24%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
       color: var(--text);
       line-height: 1.55;
       text-rendering: optimizeLegibility;
@@ -37,7 +42,7 @@
     .wrap {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 24px 16px 36px;
+      padding: 22px 16px 38px;
     }
 
     .topbar {
@@ -45,8 +50,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      margin-bottom: 20px;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
     .brand {
@@ -57,40 +62,55 @@
       letter-spacing: 0.01em;
     }
 
-    .mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #e08a5f);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
       position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 12px 22px rgba(12, 78, 162, 0.24);
       flex: 0 0 auto;
     }
 
-    .mark::after {
+    .brand-mark::before,
+    .brand-mark::after {
       content: "";
       position: absolute;
-      inset: 12px;
-      border: 2px solid rgba(255,255,255,.82);
-      border-top-color: transparent;
-      border-left-color: transparent;
-      transform: rotate(-45deg);
+      inset: 11px 9px auto 9px;
+      height: 2px;
+      background: rgba(255,255,255,0.92);
       border-radius: 2px;
+    }
+
+    .brand-mark::after {
+      inset: auto 9px 11px 9px;
+      height: 2px;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-copy small {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
     }
 
     .pill {
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.72);
+      background: rgba(255,255,255,0.78);
       border-radius: 999px;
       padding: 10px 14px;
       color: var(--muted);
       font-size: 14px;
-      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-soft);
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 22px;
       align-items: stretch;
       margin-bottom: 22px;
@@ -98,14 +118,15 @@
 
     .card {
       background: var(--panel);
-      border: 1px solid rgba(230, 221, 211, 0.86);
+      border: 1px solid rgba(216, 228, 244, 0.9);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
+      backdrop-filter: blur(10px);
     }
 
     .hero-copy {
-      padding: 34px;
+      padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -115,28 +136,29 @@
     .eyebrow {
       display: inline-flex;
       width: fit-content;
-      gap: 8px;
       align-items: center;
-      color: var(--accent-2);
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 12px;
+      gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(31, 79, 109, 0.08);
+      background: rgba(12, 78, 162, 0.08);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(34px, 5.5vw, 58px);
-      line-height: 1.03;
       margin: 0 0 14px;
-      letter-spacing: -0.04em;
+      font-size: clamp(40px, 6.4vw, 74px);
+      line-height: 0.97;
+      letter-spacing: -0.055em;
+      max-width: 11ch;
     }
 
     .lede {
-      font-size: clamp(17px, 2vw, 20px);
-      color: var(--muted);
       margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.9vw, 21px);
       max-width: 58ch;
     }
 
@@ -145,19 +167,19 @@
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
+      min-height: 50px;
       padding: 0 18px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 0;
       font: inherit;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
@@ -166,8 +188,8 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
       color: white;
-      background: linear-gradient(135deg, var(--accent), #dc7548);
-      box-shadow: 0 12px 24px rgba(194, 95, 53, 0.24);
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      box-shadow: 0 14px 28px rgba(12, 78, 162, 0.25);
     }
     .btn-secondary {
       color: var(--text);
@@ -178,55 +200,67 @@
     .info-grid {
       display: grid;
       gap: 12px;
-      margin-top: 22px;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      margin-top: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .info {
       padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #fff, #fcfbf9);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
       border: 1px solid var(--line);
+      box-shadow: 0 6px 16px rgba(16, 35, 60, 0.04);
     }
-    .info strong { display:block; margin-bottom: 6px; }
-    .info span { color: var(--muted); font-size: 14px; }
+
+    .info strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .info span {
+      color: var(--muted);
+      font-size: 14px;
+    }
 
     .art {
-      position: relative;
       min-height: 100%;
       padding: 28px;
       display: grid;
       gap: 18px;
       align-content: space-between;
       background:
-        radial-gradient(circle at 20% 18%, rgba(31,79,109,0.10), transparent 26%),
-        radial-gradient(circle at 80% 80%, rgba(194,95,53,0.14), transparent 28%),
-        linear-gradient(180deg, #fffdf9, #f8f3ed);
+        radial-gradient(circle at 16% 18%, rgba(30, 123, 229, 0.14), transparent 28%),
+        radial-gradient(circle at 84% 80%, rgba(12, 78, 162, 0.12), transparent 26%),
+        linear-gradient(180deg, #ffffff, #edf5ff);
+    }
+
+    .art-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .art-chip {
       width: fit-content;
       padding: 10px 12px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.84);
-      border: 1px solid rgba(230, 221, 211, 0.9);
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(216, 228, 244, 0.9);
       color: var(--muted);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .route {
-      display: grid;
-      gap: 14px;
-    }
-
-    .route svg {
+    .flight-art {
       width: 100%;
-      height: auto;
-      max-width: 460px;
-      display: block;
-      margin-inline-start: auto;
-      filter: drop-shadow(0 18px 24px rgba(31, 26, 22, 0.08));
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff, #f5f9ff);
+      border: 1px solid rgba(216, 228, 244, 0.95);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
     }
 
     .route-text {
@@ -237,7 +271,7 @@
 
     .route-text strong {
       color: var(--text);
-      font-size: 18px;
+      font-size: 19px;
     }
 
     .stats {
@@ -257,11 +291,12 @@
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .stat-value {
-      font-size: 24px;
-      font-weight: 800;
+      font-size: 25px;
+      font-weight: 900;
       letter-spacing: -0.03em;
       margin-bottom: 4px;
     }
@@ -272,20 +307,47 @@
     }
 
     .form-card {
-      padding: 28px;
+      padding: 30px;
       margin-top: 22px;
     }
 
+    .section-head {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
     .section-title {
-      margin: 0 0 8px;
-      font-size: 24px;
-      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
     }
 
     .section-copy {
-      margin: 0 0 20px;
+      margin: 0;
       color: var(--muted);
+      max-width: 70ch;
+      font-size: 16px;
     }
+
+    .who-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .who {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 16px rgba(16, 35, 60, 0.04);
+    }
+
+    .who strong { display: block; margin-bottom: 6px; }
+    .who span { color: var(--muted); font-size: 14px; }
 
     form {
       display: grid;
@@ -294,7 +356,7 @@
 
     .fields {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -304,32 +366,32 @@
     }
 
     label {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
     }
 
     input, textarea {
       width: 100%;
-      border: 1px solid #d9d0c6;
-      border-radius: 14px;
+      border: 1px solid #d7e2f0;
+      border-radius: 15px;
       background: #fff;
       padding: 14px 14px;
       font: inherit;
       color: var(--text);
       outline: none;
-      transition: border-color .15s ease, box-shadow .15s ease;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
     }
 
     input:focus, textarea:focus {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 4px rgba(31,79,109,0.10);
+      border-color: var(--blue-2);
+      box-shadow: 0 0 0 4px rgba(30, 123, 229, 0.12);
     }
 
-    textarea { min-height: 96px; resize: vertical; }
+    textarea { min-height: 104px; resize: vertical; }
 
     .checks {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -339,7 +401,7 @@
       align-items: flex-start;
       padding: 14px;
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       background: #fff;
     }
 
@@ -347,20 +409,12 @@
       width: 18px;
       height: 18px;
       margin-top: 3px;
-      accent-color: var(--accent);
+      accent-color: var(--blue);
       flex: 0 0 auto;
     }
 
-    .check strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .check span {
-      display: block;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .check strong { display: block; margin-bottom: 4px; }
+    .check span { display: block; color: var(--muted); font-size: 14px; }
 
     .submit-row {
       display: flex;
@@ -379,6 +433,23 @@
       max-width: 62ch;
     }
 
+    .status {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(31, 122, 84, 0.22);
+      background: rgba(31, 122, 84, 0.08);
+      color: var(--success);
+      font-size: 14px;
+    }
+
+    .status.error {
+      border-color: rgba(194, 95, 53, 0.24);
+      background: rgba(194, 95, 53, 0.08);
+      color: #9b4925;
+    }
+
     .footer {
       margin-top: 18px;
       color: var(--muted);
@@ -386,27 +457,11 @@
       text-align: center;
     }
 
-    .status {
-      display: none;
-      margin-top: 8px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(47, 107, 79, 0.22);
-      background: rgba(47, 107, 79, 0.08);
-      color: var(--good);
-      font-size: 14px;
-    }
-
-    .status.error {
-      border-color: rgba(194, 95, 53, 0.24);
-      background: rgba(194, 95, 53, 0.08);
-      color: #9d4a27;
-    }
-
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
-      .fields, .checks, .info-grid, .stats { grid-template-columns: 1fr; }
+      .fields, .checks, .info-grid, .stats, .who-row { grid-template-columns: 1fr; }
       .hero-copy, .art, .form-card { padding: 22px; }
+      h1 { max-width: 100%; }
       .submit-row { align-items: flex-start; }
     }
   </style>
@@ -415,115 +470,151 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <div class="mark" aria-hidden="true"></div>
-        <div>
-          רישום לתושבי Costa del Sol והסביבה
-          <div style="font-size:13px;color:var(--muted);font-weight:500">לנשים וגברים ששוקלים להגיע לישראל כדי להצביע</div>
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <div>רישום לתושבי Costa del Sol והסביבה</div>
+          <small>נשים וגברים שאוהבים את ישראל ורוצים לבוא להצביע</small>
         </div>
       </div>
-      <div class="pill">קוסטה דל סול · מלאגה · מארבלה · פואנגירולה · והסביבה</div>
+      <div class="pill">מלאגה · מארבלה · פואנגירולה · נרחה · איסטפונה · והאזור הקרוב</div>
     </header>
 
     <main>
       <section class="hero">
         <div class="card hero-copy">
-          <div class="eyebrow">טופס קצר לבדיקת היתכנות</div>
-          <h1>מנסים להבין מי באמת יכול/ה להגיע לישראל ולהצביע</h1>
+          <div class="eyebrow">בדיקת היתכנות לנסיעה מרוכזת</div>
+          <h1>אם ישראל חשובה לכם, בואו נראה אם יש מספיק אנשים שרוצים להגיע</h1>
           <p class="lede">
-            זה מיועד לתושבי Costa del Sol והסביבה בלבד. אם אתם שוקלים להצטרף לנסיעה לישראל וחזרה בין 22 ל-28, השאירו פרטים ונחזור אליכם עם ההמשך.
+            זה טופס קצר לתושבי Costa del Sol והסביבה בלבד. המטרה פשוטה: לבדוק אם יש קבוצה אמיתית של אנשים שיכולים ורוצים לטוס לישראל, להצביע, ולחזור בין 22 ל-28.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#form">כן, אני רוצה להירשם</a>
-            <a class="btn btn-secondary" href="#details">מה חשוב לדעת?</a>
+            <a class="btn btn-primary" href="#form">אני רוצה להירשם</a>
+            <a class="btn btn-secondary" href="#why">למה זה חשוב?</a>
           </div>
 
-          <div class="info-grid" id="details">
+          <div class="info-grid" id="why">
             <div class="info">
-              <strong>למי זה מיועד?</strong>
-              <span>לתושבי Costa del Sol והאזור הקרוב, לא לקהל כללי.</span>
+              <strong>זה מיועד לאזור, לא לכולם</strong>
+              <span>אם אתם גרים בקוסטה דל סול והאזור הקרוב, זה בשבילכם. לא קמפיין כללי.</span>
             </div>
             <div class="info">
-              <strong>מה המטרה?</strong>
-              <span>לבדוק אם יש מספיק אנשים שרוצים ויכולים להגיע בזמן.</span>
+              <strong>רוצים אנשים רציניים</strong>
+              <span>מי שבאמת שוקל להגיע, גם אם עוד לא סגר הכול, שימלא את הטופס.</span>
             </div>
             <div class="info">
-              <strong>מה צריך למלא?</strong>
-              <span>שם, אימייל, טלפון אופציונלי, עיר/אזור, והערה קצרה.</span>
+              <strong>למה עכשיו</strong>
+              <span>אם יש מספיק מתעניינים, אפשר להתחיל לבנות תכנון אמיתי של טיסות והמשך קשר.</span>
             </div>
             <div class="info">
-              <strong>מה לא צריך עכשיו?</strong>
-              <span>לא סוגרים כרטיסים ולא מתחייבים לכלום בשלב הזה.</span>
+              <strong>מה לא עושים עדיין</strong>
+              <span>לא סוגרים כרטיסים, לא מתחייבים, רק בודקים אם שווה להרים את זה.</span>
             </div>
           </div>
         </div>
 
         <aside class="card art" aria-label="איור טיסה לישראל">
-          <div class="art-chip">מסלול לדוגמה: Costa del Sol → תל אביב</div>
-          <div class="route">
-            <svg viewBox="0 0 760 520" role="img" aria-label="איור מטוס במסלול לישראל">
+          <div class="art-top">
+            <div class="art-chip">Costa del Sol → ישראל</div>
+            <div class="art-chip">כחול־לבן, נקי, חד</div>
+          </div>
+
+          <div class="flight-art">
+            <svg viewBox="0 0 760 480" role="img" aria-label="איור מטוס במסלול לישראל" width="100%" height="auto">
               <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fef7ef" />
-                  <stop offset="100%" stop-color="#eef4fb" />
+                <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e8f1ff" />
                 </linearGradient>
-                <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#c25f35" />
-                  <stop offset="100%" stop-color="#f0a26d" />
+                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0c4ea2" />
+                  <stop offset="100%" stop-color="#1e7be5" />
+                </linearGradient>
+                <linearGradient id="gPlane" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f5cc1" />
+                  <stop offset="100%" stop-color="#64a9ff" />
                 </linearGradient>
               </defs>
-              <rect x="0" y="0" width="760" height="520" rx="34" fill="url(#sky)"/>
-              <path d="M94 354 C190 258, 308 230, 418 246 C518 261, 570 210, 668 142" fill="none" stroke="#c25f35" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 18" opacity="0.9"/>
-              <circle cx="112" cy="342" r="22" fill="#1f4f6d" opacity="0.95"/>
-              <circle cx="112" cy="342" r="12" fill="#fff" opacity="0.95"/>
-              <circle cx="664" cy="140" r="22" fill="#2f6b4f" opacity="0.95"/>
-              <circle cx="664" cy="140" r="12" fill="#fff" opacity="0.95"/>
-              <g transform="translate(350 210) rotate(-18)">
-                <path d="M0 40 L128 20 L190 0 C201 -4 210 0 212 7 C214 13 209 19 200 22 L144 43 L202 84 C209 89 209 99 202 104 C197 108 190 108 184 104 L123 62 L61 79 L38 110 L21 110 L31 73 L0 66 L0 40 Z" fill="url(#plane)"/>
-                <rect x="70" y="32" width="48" height="18" rx="9" fill="rgba(255,255,255,0.55)"/>
+              <rect x="0" y="0" width="760" height="480" rx="30" fill="url(#gSky)" />
+              <circle cx="118" cy="118" r="74" fill="#d8eaff" />
+              <circle cx="118" cy="118" r="40" fill="#ffffff" />
+              <circle cx="628" cy="326" r="112" fill="#dbeeff" />
+              <circle cx="628" cy="326" r="58" fill="#ffffff" />
+
+              <path d="M88 328 C175 270, 272 244, 374 248 C480 252, 557 212, 666 140" fill="none" stroke="#0c4ea2" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 18" opacity="0.9" />
+              <circle cx="90" cy="326" r="20" fill="url(#gBlue)" />
+              <circle cx="90" cy="326" r="10" fill="#fff" opacity="0.96" />
+              <circle cx="666" cy="140" r="20" fill="#1f7a54" />
+              <circle cx="666" cy="140" r="10" fill="#fff" opacity="0.96" />
+
+              <g transform="translate(336 188) rotate(-16)">
+                <path d="M0 44 L140 26 L206 4 C218 0 226 4 228 12 C230 20 223 27 212 30 L151 51 L214 96 C222 101 223 112 216 118 C211 123 202 123 196 119 L131 74 L63 92 L40 120 L24 120 L34 82 L0 74 L0 44 Z" fill="url(#gPlane)" />
+                <rect x="73" y="37" width="49" height="18" rx="9" fill="rgba(255,255,255,0.6)" />
+                <circle cx="130" cy="54" r="2.5" fill="#fff" opacity="0.9" />
+                <circle cx="139" cy="56" r="2.5" fill="#fff" opacity="0.9" />
               </g>
-              <g fill="#1e1a16" opacity="0.86" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
-                <text x="58" y="386" font-size="24" font-weight="700">Costa del Sol</text>
-                <text x="555" y="108" font-size="24" font-weight="700">ישראל</text>
+
+              <g fill="#10233c" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
+                <text x="48" y="372" font-size="28" font-weight="800">Costa del Sol</text>
+                <text x="564" y="112" font-size="28" font-weight="800">ישראל</text>
               </g>
-              <g fill="#6d6258" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
-                <text x="58" y="418" font-size="18">מלאגה · מארבלה · פואנגירולה</text>
-                <text x="529" y="138" font-size="18">תל אביב · ירושלים</text>
+              <g fill="#5e6e86" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
+                <text x="48" y="404" font-size="18">מלאגה · מארבלה · פואנגירולה · איסטפונה</text>
+                <text x="516" y="144" font-size="18">תל אביב · ירושלים · הצבעה וחזרה</text>
               </g>
             </svg>
           </div>
+
           <div class="route-text">
-            <strong>נראה טוב, ברור, ולא עמוס.</strong>
-            <div>אפשר להשאיר את זה כמו איור פרימיום, בלי להעמיס תמונת סטוק שלא באמת משתלבת.</div>
+            <strong>ככה זה צריך להיראות: נקי, כחול־לבן, ברור.</strong>
+            <div>בלי תמונת סטוק מוזרה. בלי עומס. משהו שגורם לאנשים לעצור ולהרגיש שזה אמיתי.</div>
           </div>
+
           <div class="stats">
             <div class="stat">
-              <div class="stat-label">חלון נסיעה</div>
+              <div class="stat-label">חלון יציאה</div>
               <div class="stat-value">22–28</div>
-              <div class="stat-note">כפוף לארגון הסופי.</div>
+              <div class="stat-note">המסגרת כרגע היא בדיקה, לא התחייבות.</div>
             </div>
             <div class="stat">
               <div class="stat-label">מיקוד</div>
-              <div class="stat-value">רק אזור</div>
-              <div class="stat-note">לא מיועד לכולם.</div>
+              <div class="stat-value">אזורי</div>
+              <div class="stat-note">רק Costa del Sol והסביבה.</div>
             </div>
             <div class="stat">
-              <div class="stat-label">טון</div>
-              <div class="stat-value">קצר</div>
-              <div class="stat-note">בלי טקסט מיותר.</div>
+              <div class="stat-label">סגנון</div>
+              <div class="stat-value">ישיר</div>
+              <div class="stat-note">טקסט שמדבר כמו בן אדם, לא כמו דף יח"צ.</div>
             </div>
           </div>
         </aside>
       </section>
 
       <section class="card form-card" id="form">
-        <h2 class="section-title">רישום מהיר</h2>
-        <p class="section-copy">אנא מלאו רק מה שצריך. הטופס הזה נועד לתת לנו תמונת מצב, לא לחתום על שום דבר עכשיו.</p>
+        <div class="section-head">
+          <h2 class="section-title">רישום מהיר</h2>
+          <p class="section-copy">ממלאים כמה פרטים בסיסיים, וזהו. אם יש התאמה, נמשיך משם. אם לא, לא נרדוף אחרי אף אחד.</p>
+        </div>
+
+        <div class="who-row">
+          <div class="who">
+            <strong>למי זה מתאים?</strong>
+            <span>למי שגר/ה באזור, מרגיש/ה שחשוב לו ישראל, ורוצה לבדוק אם אפשר להצטרף.</span>
+          </div>
+          <div class="who">
+            <strong>מה חשוב לנו?</strong>
+            <span>שם, אימייל, אזור מגורים, ואפשרות עקרונית לטוס בתאריכים האלה.</span>
+          </div>
+          <div class="who">
+            <strong>למה זה פה?</strong>
+            <span>כי לפני שמרימים משהו, צריך להבין אם יש מספיק אנשים אמיתיים בקצה השני.</span>
+          </div>
+        </div>
 
         <form id="lead-form" data-endpoint="" action="thanks.html" method="get">
           <div class="fields">
             <div class="field">
               <label for="name">שם מלא</label>
-              <input id="name" name="name" type="text" placeholder="לדוגמה: מיכל לוי" required />
+              <input id="name" name="name" type="text" placeholder="לדוגמה: יוסי כהן" required />
             </div>
             <div class="field">
               <label for="email">אימייל</label>
@@ -544,34 +635,34 @@
               <input type="checkbox" name="can_travel" />
               <div>
                 <strong>יש לי אפשרות עקרונית להגיע לישראל</strong>
-                <span>עדיין לא סגרתי הכול, אבל זה נשמע ריאלי.</span>
+                <span>אני עוד לא סוגר/ת הכול, אבל זה נשמע לי ריאלי.</span>
               </div>
             </label>
             <label class="check">
               <input type="checkbox" name="want_updates" />
               <div>
-                <strong>אשמח לקבל עדכונים</strong>
-                <span>על התאריכים, על הטיסות, ועל הצעדים הבאים.</span>
+                <strong>אני רוצה לקבל עדכונים</strong>
+                <span>על המשך הארגון, הזמנים, והצעד הבא.</span>
               </div>
             </label>
           </div>
 
           <div class="field">
-            <label for="notes">הערות קצרות</label>
-            <textarea id="notes" name="notes" placeholder="למשל: מתי בערך אפשר לטוס, או מה חשוב לי לדעת לפני ההצטרפות."></textarea>
+            <label for="notes">הערה קצרה</label>
+            <textarea id="notes" name="notes" placeholder="למשל: אני יכול/ה לטוס רק בטווח מסוים, או שיש משהו שחשוב שאדע מראש."></textarea>
           </div>
 
           <div class="status" id="status"></div>
 
           <div class="submit-row">
-            <div class="privacy">בלחיצה על הכפתור נשתמש בפרטים רק לצורך בדיקת ההיתכנות והמשך קשר לגבי היוזמה הזו.</div>
+            <div class="privacy">בלחיצה על הכפתור נשתמש בפרטים רק כדי לבדוק היתכנות ולהמשיך קשר לגבי היוזמה הזו.</div>
             <button class="btn btn-primary" type="submit">שליחה והמשך</button>
           </div>
         </form>
       </section>
     </main>
 
-    <div class="footer">אם תרצה, השלב הבא הוא לחבר את הטופס ל-Google Sheets בפועל. אני יכול להכין גם את ה-Apps Script ואת דף התודה, והחיבור ייעשה ברגע שתהיה לנו כתובת Web App.</div>
+    <div class="footer">אם תרצה, אני יכול עכשיו גם לחבר את זה ל-Google Sheets בפועל, ואז לשים פה URL של Web App ולסגור את כל הזרימה.</div>
   </div>
 
   <script>
@@ -590,7 +681,7 @@
       const data = new FormData(form);
 
       if (!endpoint) {
-        showStatus('כדי לחבר ל-Google Sheets צריך קודם להדביק כאן את ה-URL של ה-Web App. כרגע הדף מוכן, אבל אין עדיין חיבור פעיל.', true);
+        showStatus('העמוד מוכן, אבל עדיין חסר חיבור פעיל ל-Google Sheets. תן לי את ה-Web App URL ואני מחבר את זה.', true);
         return;
       }
 
@@ -602,7 +693,7 @@
         });
         window.location.href = 'thanks.html';
       } catch (error) {
-        showStatus('החיבור נכשל. שווה לבדוק את כתובת ה-Web App ואת ההרשאות של Google Apps Script.', true);
+        showStatus('החיבור נכשל. צריך לבדוק את כתובת ה-Web App ואת ההרשאות של Google Apps Script.', true);
       }
     });
   </script>
