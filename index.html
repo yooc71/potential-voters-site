@@ -512,78 +512,61 @@
           </div>
         </div>
 
-        <aside class="card art" aria-label="איור טיסה לישראל">
+        <aside class="card art" aria-label="מידע קצר על הנסיעה">
           <div class="art-top">
             <div class="art-chip">Costa del Sol → ישראל</div>
             <div class="art-chip">כחול־לבן, נקי, חד</div>
           </div>
 
-          <div class="flight-art">
-            <svg viewBox="0 0 760 480" role="img" aria-label="איור מטוס במסלול לישראל" width="100%" height="auto">
+          <div class="flight-art" aria-hidden="true">
+            <svg viewBox="0 0 760 340" width="100%" height="auto">
               <defs>
-                <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="100%" stop-color="#e8f1ff" />
-                </linearGradient>
-                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="stripBlue" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#0c4ea2" />
                   <stop offset="100%" stop-color="#1e7be5" />
                 </linearGradient>
-                <linearGradient id="gPlane" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0f5cc1" />
-                  <stop offset="100%" stop-color="#64a9ff" />
-                </linearGradient>
               </defs>
-              <rect x="0" y="0" width="760" height="480" rx="30" fill="url(#gSky)" />
-              <circle cx="118" cy="118" r="74" fill="#d8eaff" />
-              <circle cx="118" cy="118" r="40" fill="#ffffff" />
-              <circle cx="628" cy="326" r="112" fill="#dbeeff" />
-              <circle cx="628" cy="326" r="58" fill="#ffffff" />
-
-              <path d="M88 328 C175 270, 272 244, 374 248 C480 252, 557 212, 666 140" fill="none" stroke="#0c4ea2" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 18" opacity="0.9" />
-              <circle cx="90" cy="326" r="20" fill="url(#gBlue)" />
-              <circle cx="90" cy="326" r="10" fill="#fff" opacity="0.96" />
-              <circle cx="666" cy="140" r="20" fill="#1f7a54" />
-              <circle cx="666" cy="140" r="10" fill="#fff" opacity="0.96" />
-
-              <g transform="translate(336 188) rotate(-16)">
-                <path d="M0 44 L140 26 L206 4 C218 0 226 4 228 12 C230 20 223 27 212 30 L151 51 L214 96 C222 101 223 112 216 118 C211 123 202 123 196 119 L131 74 L63 92 L40 120 L24 120 L34 82 L0 74 L0 44 Z" fill="url(#gPlane)" />
-                <rect x="73" y="37" width="49" height="18" rx="9" fill="rgba(255,255,255,0.6)" />
-                <circle cx="130" cy="54" r="2.5" fill="#fff" opacity="0.9" />
-                <circle cx="139" cy="56" r="2.5" fill="#fff" opacity="0.9" />
+              <rect x="0" y="0" width="760" height="340" rx="30" fill="#f7fbff" />
+              <path d="M78 228 C188 170, 288 148, 392 154 C492 160, 578 128, 682 72" fill="none" stroke="#0c4ea2" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 18" opacity="0.9" />
+              <circle cx="82" cy="226" r="18" fill="url(#stripBlue)" />
+              <circle cx="82" cy="226" r="8" fill="#fff" opacity="0.96" />
+              <circle cx="682" cy="72" r="18" fill="#1f7a54" />
+              <circle cx="682" cy="72" r="8" fill="#fff" opacity="0.96" />
+              <g transform="translate(315 115) rotate(-14)">
+                <path d="M0 38 L122 22 L182 3 C191 0 199 3 201 10 C203 17 197 23 188 26 L134 45 L192 86 C199 91 200 100 194 105 C189 110 182 110 176 106 L118 67 L57 82 L35 109 L20 109 L29 74 L0 67 L0 38 Z" fill="url(#stripBlue)" />
+                <rect x="63" y="31" width="42" height="16" rx="8" fill="rgba(255,255,255,0.62)" />
               </g>
-
               <g fill="#10233c" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
-                <text x="48" y="372" font-size="28" font-weight="800">Costa del Sol</text>
-                <text x="564" y="112" font-size="28" font-weight="800">ישראל</text>
+                <text x="52" y="76" font-size="26" font-weight="800">Costa del Sol</text>
+                <text x="560" y="300" font-size="26" font-weight="800">ישראל</text>
               </g>
               <g fill="#5e6e86" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
-                <text x="48" y="404" font-size="18">מלאגה · מארבלה · פואנגירולה · איסטפונה</text>
-                <text x="516" y="144" font-size="18">תל אביב · ירושלים · הצבעה וחזרה</text>
+                <text x="52" y="106" font-size="17">מלאגה · מארבלה · פואנגירולה · איסטפונה</text>
+                <text x="498" y="330" font-size="17">תל אביב · ירושלים · חזרה אחרי ההצבעה</text>
               </g>
             </svg>
           </div>
 
           <div class="route-text">
-            <strong>ככה זה צריך להיראות: נקי, כחול־לבן, ברור.</strong>
-            <div>בלי תמונת סטוק מוזרה. בלי עומס. משהו שגורם לאנשים לעצור ולהרגיש שזה אמיתי.</div>
+            <strong>אין פה בלבול: זה טופס בדיקה, לא קמפיין של כולם.</strong>
+            <div>אנחנו מחפשים אנשים מאזור Costa del Sol שאוהבים את ישראל, רוצים להשפיע, ובא להם לבדוק אם אפשר להגיע יחד.</div>
           </div>
 
           <div class="stats">
             <div class="stat">
               <div class="stat-label">חלון יציאה</div>
               <div class="stat-value">22–28</div>
-              <div class="stat-note">המסגרת כרגע היא בדיקה, לא התחייבות.</div>
+              <div class="stat-note">בשלב הזה בודקים היתכנות.</div>
             </div>
             <div class="stat">
-              <div class="stat-label">מיקוד</div>
+              <div class="stat-label">קהל יעד</div>
               <div class="stat-value">אזורי</div>
-              <div class="stat-note">רק Costa del Sol והסביבה.</div>
+              <div class="stat-note">Costa del Sol והסביבה בלבד.</div>
             </div>
             <div class="stat">
-              <div class="stat-label">סגנון</div>
+              <div class="stat-label">טון</div>
               <div class="stat-value">ישיר</div>
-              <div class="stat-note">טקסט שמדבר כמו בן אדם, לא כמו דף יח"צ.</div>
+              <div class="stat-note">כמו ישראלי שמדבר לעניין.</div>
             </div>
           </div>
         </aside>
