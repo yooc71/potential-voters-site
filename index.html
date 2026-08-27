@@ -3,68 +3,84 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>רישום לנשים המעוניינות להגיע לישראל להצביע</title>
+  <title>רישום לתושבי Costa del Sol והסביבה</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f3ee;
-      --panel: #ffffff;
-      --text: #1f1b16;
-      --muted: #6b6158;
-      --line: #e4ddd4;
-      --accent: #b85c38;
-      --accent-2: #214e6a;
+      --bg: #f6f2eb;
+      --panel: rgba(255, 255, 255, 0.92);
+      --text: #1e1a16;
+      --muted: #6d6258;
+      --line: #e6ddd3;
+      --accent: #c25f35;
+      --accent-2: #1f4f6d;
       --good: #2f6b4f;
-      --shadow: 0 18px 60px rgba(31, 27, 22, 0.08);
-      --radius: 22px;
-      --max: 1080px;
+      --shadow: 0 20px 65px rgba(30, 26, 22, 0.09);
+      --radius: 24px;
+      --max: 1120px;
     }
 
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(184, 92, 56, 0.12), transparent 34%),
-        radial-gradient(circle at top left, rgba(33, 78, 106, 0.10), transparent 30%),
+        radial-gradient(circle at top right, rgba(194, 95, 53, 0.12), transparent 34%),
+        radial-gradient(circle at 10% 10%, rgba(31, 79, 109, 0.10), transparent 28%),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
+      text-rendering: optimizeLegibility;
     }
 
     .wrap {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 28px 18px 40px;
+      padding: 24px 16px 36px;
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
+      gap: 12px;
+      font-weight: 800;
       letter-spacing: 0.01em;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #e18a61);
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #e08a5f);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .mark::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 2px solid rgba(255,255,255,.82);
+      border-top-color: transparent;
+      border-left-color: transparent;
+      transform: rotate(-45deg);
+      border-radius: 2px;
     }
 
     .pill {
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.68);
+      background: rgba(255,255,255,0.72);
       border-radius: 999px;
       padding: 10px 14px;
       color: var(--muted);
@@ -74,43 +90,54 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 22px;
       align-items: stretch;
       margin-bottom: 22px;
     }
 
     .card {
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(228, 221, 212, 0.85);
+      background: var(--panel);
+      border: 1px solid rgba(230, 221, 211, 0.86);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
 
     .hero-copy {
       padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       min-height: 100%;
     }
 
     .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      gap: 8px;
+      align-items: center;
       color: var(--accent-2);
       font-weight: 700;
       font-size: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 79, 109, 0.08);
     }
 
     h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      line-height: 1.05;
+      font-size: clamp(34px, 5.5vw, 58px);
+      line-height: 1.03;
       margin: 0 0 14px;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
     }
 
     .lede {
       font-size: clamp(17px, 2vw, 20px);
       color: var(--muted);
-      margin: 0 0 22px;
-      max-width: 60ch;
+      margin: 0;
+      max-width: 58ch;
     }
 
     .cta-row {
@@ -139,8 +166,8 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
       color: white;
-      background: linear-gradient(135deg, var(--accent), #d86f42);
-      box-shadow: 0 12px 24px rgba(184, 92, 56, 0.25);
+      background: linear-gradient(135deg, var(--accent), #dc7548);
+      box-shadow: 0 12px 24px rgba(194, 95, 53, 0.24);
     }
     .btn-secondary {
       color: var(--text);
@@ -158,25 +185,72 @@
     .info {
       padding: 16px;
       border-radius: 16px;
-      background: linear-gradient(180deg, #fff, #fbfaf8);
+      background: linear-gradient(180deg, #fff, #fcfbf9);
       border: 1px solid var(--line);
     }
     .info strong { display:block; margin-bottom: 6px; }
     .info span { color: var(--muted); font-size: 14px; }
 
-    .side {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .art {
+      position: relative;
+      min-height: 100%;
+      padding: 28px;
+      display: grid;
       gap: 18px;
+      align-content: space-between;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(31,79,109,0.10), transparent 26%),
+        radial-gradient(circle at 80% 80%, rgba(194,95,53,0.14), transparent 28%),
+        linear-gradient(180deg, #fffdf9, #f8f3ed);
+    }
+
+    .art-chip {
+      width: fit-content;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(230, 221, 211, 0.9);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .route {
+      display: grid;
+      gap: 14px;
+    }
+
+    .route svg {
+      width: 100%;
+      height: auto;
+      max-width: 460px;
+      display: block;
+      margin-inline-start: auto;
+      filter: drop-shadow(0 18px 24px rgba(31, 26, 22, 0.08));
+    }
+
+    .route-text {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .route-text strong {
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .stat {
-      padding: 18px;
+      padding: 16px;
       border-radius: 18px;
-      background: linear-gradient(180deg, rgba(33,78,106,0.07), rgba(184,92,56,0.06));
-      border: 1px solid rgba(228, 221, 212, 0.9);
+      background: #fff;
+      border: 1px solid var(--line);
     }
 
     .stat-label {
@@ -186,14 +260,14 @@
     }
 
     .stat-value {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.03em;
+      margin-bottom: 4px;
     }
 
     .stat-note {
       color: var(--muted);
-      margin-top: 8px;
       font-size: 14px;
     }
 
@@ -234,7 +308,7 @@
       font-size: 14px;
     }
 
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       border: 1px solid #d9d0c6;
       border-radius: 14px;
@@ -246,12 +320,12 @@
       transition: border-color .15s ease, box-shadow .15s ease;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus, textarea:focus {
       border-color: var(--accent-2);
-      box-shadow: 0 0 0 4px rgba(33,78,106,0.10);
+      box-shadow: 0 0 0 4px rgba(31,79,109,0.10);
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 96px; resize: vertical; }
 
     .checks {
       display: grid;
@@ -274,13 +348,18 @@
       height: 18px;
       margin-top: 3px;
       accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .check strong {
+      display: block;
+      margin-bottom: 4px;
     }
 
     .check span {
       display: block;
       color: var(--muted);
       font-size: 14px;
-      margin-top: 2px;
     }
 
     .submit-row {
@@ -307,11 +386,27 @@
       text-align: center;
     }
 
+    .status {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(47, 107, 79, 0.22);
+      background: rgba(47, 107, 79, 0.08);
+      color: var(--good);
+      font-size: 14px;
+    }
+
+    .status.error {
+      border-color: rgba(194, 95, 53, 0.24);
+      background: rgba(194, 95, 53, 0.08);
+      color: #9d4a27;
+    }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
-      .fields, .checks, .info-grid { grid-template-columns: 1fr; }
-      .topbar { flex-direction: column; align-items: flex-start; }
-      .hero-copy, .side, .form-card { padding: 22px; }
+      .fields, .checks, .info-grid, .stats { grid-template-columns: 1fr; }
+      .hero-copy, .art, .form-card { padding: 22px; }
       .submit-row { align-items: flex-start; }
     }
   </style>
@@ -320,73 +415,111 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="mark" aria-hidden="true"></div>
         <div>
-          רישום מתעניינות
-          <div style="font-size:13px;color:var(--muted);font-weight:500">לטיסה לישראל לצורך הצבעה</div>
+          רישום לתושבי Costa del Sol והסביבה
+          <div style="font-size:13px;color:var(--muted);font-weight:500">לנשים וגברים ששוקלים להגיע לישראל כדי להצביע</div>
         </div>
       </div>
-      <div class="pill">טופס קצר · ללא התחייבות</div>
+      <div class="pill">קוסטה דל סול · מלאגה · מארבלה · פואנגירולה · והסביבה</div>
     </header>
 
     <main>
       <section class="hero">
         <div class="card hero-copy">
-          <div class="eyebrow">עוזרים להבין אם יש מספיק נשים שרוצות ויכולות להגיע</div>
-          <h1>רוצות להגיע לישראל ולהצביע בבחירות?</h1>
+          <div class="eyebrow">טופס קצר לבדיקת היתכנות</div>
+          <h1>מנסים להבין מי באמת יכול/ה להגיע לישראל ולהצביע</h1>
           <p class="lede">
-            אנחנו בודקים היתכנות של נסיעה מרוכזת לישראל וחזרה בין התאריכים 22–28.
-            אם את חושבת שייתכן שתוכלי להצטרף, השאירי פרטים ונחזור אלייך עם המשך ההסבר.
+            זה מיועד לתושבי Costa del Sol והסביבה בלבד. אם אתם שוקלים להצטרף לנסיעה לישראל וחזרה בין 22 ל-28, השאירו פרטים ונחזור אליכם עם ההמשך.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#form">אני מעוניינת להירשם</a>
-            <a class="btn btn-secondary" href="#details">מה צריך למלא?</a>
+            <a class="btn btn-primary" href="#form">כן, אני רוצה להירשם</a>
+            <a class="btn btn-secondary" href="#details">מה חשוב לדעת?</a>
           </div>
 
           <div class="info-grid" id="details">
             <div class="info">
+              <strong>למי זה מיועד?</strong>
+              <span>לתושבי Costa del Sol והאזור הקרוב, לא לקהל כללי.</span>
+            </div>
+            <div class="info">
               <strong>מה המטרה?</strong>
-              <span>לבדוק כמה מתעניינות יש בפועל לפני שמתקדמים עם ארגון הטיסות.</span>
+              <span>לבדוק אם יש מספיק אנשים שרוצים ויכולים להגיע בזמן.</span>
+            </div>
+            <div class="info">
+              <strong>מה צריך למלא?</strong>
+              <span>שם, אימייל, טלפון אופציונלי, עיר/אזור, והערה קצרה.</span>
             </div>
             <div class="info">
               <strong>מה לא צריך עכשיו?</strong>
-              <span>אין כאן התחייבות, ואין צורך לסגור שום דבר כרגע.</span>
-            </div>
-            <div class="info">
-              <strong>מה חשוב לנו?</strong>
-              <span>שם, מייל, טלפון אופציונלי, ומדינה/עיר נוכחית.</span>
-            </div>
-            <div class="info">
-              <strong>מתי?</strong>
-              <span>חלון נסיעה משוער בין 22 ל-28, בכפוף לארגון ולזמינות.</span>
+              <span>לא סוגרים כרטיסים ולא מתחייבים לכלום בשלב הזה.</span>
             </div>
           </div>
         </div>
 
-        <aside class="card side">
-          <div class="stat">
-            <div class="stat-label">מה נרשום בטופס</div>
-            <div class="stat-value">5 שדות</div>
-            <div class="stat-note">שומרים על זה קצר כדי לקבל יותר תשובות.</div>
+        <aside class="card art" aria-label="איור טיסה לישראל">
+          <div class="art-chip">מסלול לדוגמה: Costa del Sol → תל אביב</div>
+          <div class="route">
+            <svg viewBox="0 0 760 520" role="img" aria-label="איור מטוס במסלול לישראל">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef7ef" />
+                  <stop offset="100%" stop-color="#eef4fb" />
+                </linearGradient>
+                <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c25f35" />
+                  <stop offset="100%" stop-color="#f0a26d" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="760" height="520" rx="34" fill="url(#sky)"/>
+              <path d="M94 354 C190 258, 308 230, 418 246 C518 261, 570 210, 668 142" fill="none" stroke="#c25f35" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 18" opacity="0.9"/>
+              <circle cx="112" cy="342" r="22" fill="#1f4f6d" opacity="0.95"/>
+              <circle cx="112" cy="342" r="12" fill="#fff" opacity="0.95"/>
+              <circle cx="664" cy="140" r="22" fill="#2f6b4f" opacity="0.95"/>
+              <circle cx="664" cy="140" r="12" fill="#fff" opacity="0.95"/>
+              <g transform="translate(350 210) rotate(-18)">
+                <path d="M0 40 L128 20 L190 0 C201 -4 210 0 212 7 C214 13 209 19 200 22 L144 43 L202 84 C209 89 209 99 202 104 C197 108 190 108 184 104 L123 62 L61 79 L38 110 L21 110 L31 73 L0 66 L0 40 Z" fill="url(#plane)"/>
+                <rect x="70" y="32" width="48" height="18" rx="9" fill="rgba(255,255,255,0.55)"/>
+              </g>
+              <g fill="#1e1a16" opacity="0.86" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
+                <text x="58" y="386" font-size="24" font-weight="700">Costa del Sol</text>
+                <text x="555" y="108" font-size="24" font-weight="700">ישראל</text>
+              </g>
+              <g fill="#6d6258" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">
+                <text x="58" y="418" font-size="18">מלאגה · מארבלה · פואנגירולה</text>
+                <text x="529" y="138" font-size="18">תל אביב · ירושלים</text>
+              </g>
+            </svg>
           </div>
-          <div class="stat">
-            <div class="stat-label">שקיפות</div>
-            <div class="stat-value">בלי ספאם</div>
-            <div class="stat-note">הפרטים ישמשו רק לצורך בדיקת היתכנות ויצירת קשר.</div>
+          <div class="route-text">
+            <strong>נראה טוב, ברור, ולא עמוס.</strong>
+            <div>אפשר להשאיר את זה כמו איור פרימיום, בלי להעמיס תמונת סטוק שלא באמת משתלבת.</div>
           </div>
-          <div class="stat">
-            <div class="stat-label">המשך פעולה</div>
-            <div class="stat-value">אחרי הרישום</div>
-            <div class="stat-note">ניצור קשר רק עם מי שמתאימה לתהליך ונעדכן בהמשך הצעדים.</div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-label">חלון נסיעה</div>
+              <div class="stat-value">22–28</div>
+              <div class="stat-note">כפוף לארגון הסופי.</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">מיקוד</div>
+              <div class="stat-value">רק אזור</div>
+              <div class="stat-note">לא מיועד לכולם.</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">טון</div>
+              <div class="stat-value">קצר</div>
+              <div class="stat-note">בלי טקסט מיותר.</div>
+            </div>
           </div>
         </aside>
       </section>
 
       <section class="card form-card" id="form">
-        <h2 class="section-title">טופס רישום קצר</h2>
-        <p class="section-copy">מלאי מה שצריך. שאר הפרטים אפשר להשלים אחר כך.</p>
+        <h2 class="section-title">רישום מהיר</h2>
+        <p class="section-copy">אנא מלאו רק מה שצריך. הטופס הזה נועד לתת לנו תמונת מצב, לא לחתום על שום דבר עכשיו.</p>
 
-        <form onsubmit="event.preventDefault(); alert('תודה! הטופס מוכן, אבל עדיין צריך לחבר אותו לשירות טפסים או למערכת שלך.');">
+        <form id="lead-form" data-endpoint="" action="thanks.html" method="get">
           <div class="fields">
             <div class="field">
               <label for="name">שם מלא</label>
@@ -401,8 +534,8 @@
               <input id="phone" name="phone" type="tel" placeholder="05X-XXXXXXX" />
             </div>
             <div class="field">
-              <label for="location">מדינה / עיר נוכחית</label>
-              <input id="location" name="location" type="text" placeholder="לדוגמה: לונדון, בריטניה" required />
+              <label for="location">עיר / אזור נוכחי</label>
+              <input id="location" name="location" type="text" placeholder="לדוגמה: Marbella, Málaga, Fuengirola" required />
             </div>
           </div>
 
@@ -417,26 +550,61 @@
             <label class="check">
               <input type="checkbox" name="want_updates" />
               <div>
-                <strong>אשמח לקבל עדכונים בהמשך</strong>
-                <span>למשל פרטים על התאריכים, הטיסות והשלבים הבאים.</span>
+                <strong>אשמח לקבל עדכונים</strong>
+                <span>על התאריכים, על הטיסות, ועל הצעדים הבאים.</span>
               </div>
             </label>
           </div>
 
           <div class="field">
-            <label for="notes">הערות נוספות</label>
-            <textarea id="notes" name="notes" placeholder="למשל: יש לי חלון זמנים מסוים, או שאני צריכה לדעת עוד לפני שאחליט."></textarea>
+            <label for="notes">הערות קצרות</label>
+            <textarea id="notes" name="notes" placeholder="למשל: מתי בערך אפשר לטוס, או מה חשוב לי לדעת לפני ההצטרפות."></textarea>
           </div>
 
+          <div class="status" id="status"></div>
+
           <div class="submit-row">
-            <div class="privacy">בלחיצה על הכפתור את מאשרת שניתן ליצור איתך קשר לגבי היוזמה הזו בלבד.</div>
-            <button class="btn btn-primary" type="submit">שלחי את הפרטים</button>
+            <div class="privacy">בלחיצה על הכפתור נשתמש בפרטים רק לצורך בדיקת ההיתכנות והמשך קשר לגבי היוזמה הזו.</div>
+            <button class="btn btn-primary" type="submit">שליחה והמשך</button>
           </div>
         </form>
       </section>
     </main>
 
-    <div class="footer">אם תרצה, אני יכול גם להפוך את זה לטופס גוגל, ל-Notion, או לעמוד HTML מחובר ל-Formspree / Google Sheets.</div>
+    <div class="footer">אם תרצה, השלב הבא הוא לחבר את הטופס ל-Google Sheets בפועל. אני יכול להכין גם את ה-Apps Script ואת דף התודה, והחיבור ייעשה ברגע שתהיה לנו כתובת Web App.</div>
   </div>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const statusEl = document.getElementById('status');
+
+    function showStatus(message, isError = false) {
+      statusEl.textContent = message;
+      statusEl.classList.toggle('error', isError);
+      statusEl.style.display = 'block';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const endpoint = form.dataset.endpoint.trim();
+      const data = new FormData(form);
+
+      if (!endpoint) {
+        showStatus('כדי לחבר ל-Google Sheets צריך קודם להדביק כאן את ה-URL של ה-Web App. כרגע הדף מוכן, אבל אין עדיין חיבור פעיל.', true);
+        return;
+      }
+
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: data,
+        });
+        window.location.href = 'thanks.html';
+      } catch (error) {
+        showStatus('החיבור נכשל. שווה לבדוק את כתובת ה-Web App ואת ההרשאות של Google Apps Script.', true);
+      }
+    });
+  </script>
 </body>
 </html>
